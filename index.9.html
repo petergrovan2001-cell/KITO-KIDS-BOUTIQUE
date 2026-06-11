@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kito Kids Boutique</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5f7fa;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+.nav-links a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+.socials a {
+  margin-left: 10px;
+  text-decoration: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.whatsapp { background: green; }
+.instagram { background: #e1306c; }
+.tiktok { background: black; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* DASHBOARD */
+.dashboard {
+  padding: 20px;
+  background: white;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+input, select {
+  padding: 10px;
+  margin: 5px;
+  width: 200px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #ff6b6b;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.price {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+/* FLOATING WHATSAPP */
+.float-whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: green;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  font-size: 20px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">Kito Kids</div>
+
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Dashboard</a>
+  </div>
+
+  <div class="socials">
+    <a href="https://wa.me/2547XXXXXXXX" target="_blank" class="whatsapp">WhatsApp</a>
+    <a href="https://instagram.com" target="_blank" class="instagram">Instagram</a>
+    <a href="https://tiktok.com" target="_blank" class="tiktok">TikTok</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Stylish Kids Fashion 👶</h1>
+  <p>Clothes • Shoes • Ladies Jackets</p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+  <h2>Upload Product</h2>
+
+  <input type="text" id="name" placeholder="Product Name">
+  <input type="number" id="price" placeholder="Price (KES)">
+  
+  <select id="category">
+    <option>Children Shoes</option>
+    <option>Clothes</option>
+    <option>Ladies Jacket</option>
+  </select>
+
+  <input type="file" id="image">
+
+  <button onclick="addProduct()">Upload</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products" id="productList"></div>
+
+<!-- FLOAT WHATSAPP -->
+<a href="https://wa.me/254711376302" class="float-whatsapp">💬</a>
+
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function displayProducts() {
+  let list = document.getElementById("productList");
+  list.innerHTML = "";
+
+  products.forEach(p => {
+    list.innerHTML += `
+      <div class="card">
+        <img src="${p.image}">
+        <h3>${p.name}</h3>
+        <p>${p.category}</p>
+        <p class="price">KES ${p.price}</p>
+      </div>
+    `;
+  });
+}
+
+function addProduct() {
+  let name = document.getElementById("name").value;
+  let price = document.getElementById("price").value;
+  let category = document.getElementById("category").value;
+  let file = document.getElementById("image").files[0];
+
+  if (!file) return alert("Upload image");
+
+  let reader = new FileReader();
+  reader.onload = function() {
+    let product = {
+      name,
+      price,
+      category,
+      image: reader.result
+    };
+
+    products.push(product);
+    localStorage.setItem("products", JSON.stringify(products));
+
+    displayProducts();
+  };
+
+  reader.readAsDataURL(file);
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
